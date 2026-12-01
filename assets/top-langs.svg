@@ -10,8 +10,8 @@
     <g clip-path="url(#lang-bar-clip)">
       <rect x="0.00" y="0" width="156.33" height="8" fill="#f89820" />
     <rect x="156.33" y="0" width="80.72" height="8" fill="#00B4AB" />
-    <rect x="237.04" y="0" width="56.81" height="8" fill="#9ece6a" />
-    <rect x="293.85" y="0" width="55.52" height="8" fill="#e0af68" />
+    <rect x="237.04" y="0" width="56.81" height="8" fill="#f34b7d" />
+    <rect x="293.85" y="0" width="55.52" height="8" fill="#da3434" />
     <rect x="349.37" y="0" width="12.67" height="8" fill="#563d7c" />
     <rect x="362.04" y="0" width="7.96" height="8" fill="#e34c26" />
     </g>
@@ -25,11 +25,11 @@
     <text x="232" y="92" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12.5">
       Dart <tspan fill="#9aa5ce">21.82%</tspan>
     </text>
-    <circle cx="25" cy="114" r="4.5" fill="#9ece6a" />
+    <circle cx="25" cy="114" r="4.5" fill="#f34b7d" />
     <text x="37" y="118" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12.5">
       C++ <tspan fill="#9aa5ce">15.35%</tspan>
     </text>
-    <circle cx="220" cy="114" r="4.5" fill="#e0af68" />
+    <circle cx="220" cy="114" r="4.5" fill="#da3434" />
     <text x="232" y="118" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12.5">
       CMake <tspan fill="#9aa5ce">15.00%</tspan>
     </text>
