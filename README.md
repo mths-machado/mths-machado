@@ -18,6 +18,14 @@ Sempre trabalhando em algum projeto pessoal ou aprendendo uma ferramenta nova.
 
 ---
 
+### 📊 Estatísticas
+
+| | |
+|:---:|:---:|
+| <img src="./assets/stats.svg" alt="Estatísticas do GitHub" /> | <img src="./assets/top-langs.svg" alt="Tecnologias" /> |
+
+---
+
 ### 📫 Conecte-se comigo
 
 <a href="https://www.linkedin.com/in/mths-dev/" target="_blank">
