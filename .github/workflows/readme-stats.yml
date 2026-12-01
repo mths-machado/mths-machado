@@ -1,0 +1,160 @@
+name: Update GitHub Profile Stats SVGs
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # Atualiza diariamente às 03:00 UTC (00:00 BRT)
+  workflow_dispatch:     # Permite executar manualmente na aba Actions
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate Stats and Languages SVGs
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const fs = require('fs');
+            const owner = context.repo.owner;
+
+            const repos = await github.paginate(github.rest.repos.listForUser, {
+              username: owner,
+              type: 'owner',
+              per_page: 100
+            });
+
+            const ownRepos = repos.filter(r => !r.fork);
+            const totalStars = ownRepos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+
+            // Busca commits recentes via eventos públicos
+            const events = await github.paginate(github.rest.activity.listPublicEventsForUser, {
+              username: owner,
+              per_page: 100
+            });
+            const pushCommits = events
+              .filter(e => e.type === 'PushEvent')
+              .reduce((sum, e) => sum + (e.payload?.commits?.length || 0), 0);
+
+            const prsSearch = await github.rest.search.issuesAndPullRequests({
+              q: `author:${owner} type:pr`
+            });
+            const issuesSearch = await github.rest.search.issuesAndPullRequests({
+              q: `author:${owner} type:issue`
+            });
+
+            // Rank simples baseado no volume de atividade
+            const score = totalStars * 5 + pushCommits * 2 + (prsSearch.data.total_count || 0) * 3;
+            const rank = score >= 200 ? 'A+' : score >= 100 ? 'A' : score >= 40 ? 'B+' : 'B';
+
+            const statsSvg = `<svg width="430" height="195" viewBox="0 0 430 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0.5" y="0.5" width="429" height="194" rx="8" fill="#1a1b26" stroke="#292e42"/>
+              <text x="20" y="32" fill="#7aa2f7" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="16" font-weight="600">
+                Estatísticas do GitHub de Matheus Machado
+              </text>
+              <text x="20" y="64" fill="#bb9af7" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13">★ Total de estrelas:</text>
+              <text x="235" y="64" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="600">${totalStars}</text>
+
+              <text x="20" y="90" fill="#bb9af7" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13">↻ Total de Commits:</text>
+              <text x="235" y="90" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="600">${pushCommits}</text>
+
+              <text x="20" y="116" fill="#bb9af7" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13">⑂ Total de PRs:</text>
+              <text x="235" y="116" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="600">${prsSearch.data.total_count || 0}</text>
+
+              <text x="20" y="142" fill="#bb9af7" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13">ⓘ Total de Issues:</text>
+              <text x="235" y="142" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="600">${issuesSearch.data.total_count || 0}</text>
+
+              <text x="20" y="168" fill="#bb9af7" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13">▣ Repositórios públicos:</text>
+              <text x="235" y="168" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="600">${ownRepos.length}</text>
+
+              <circle cx="355" cy="112" r="36" stroke="#292e42" stroke-width="6" fill="none"/>
+              <circle cx="355" cy="112" r="36" stroke="#7aa2f7" stroke-width="6" stroke-dasharray="140 227" stroke-linecap="round" transform="rotate(-90 355 112)" fill="none"/>
+              <text x="355" y="119" text-anchor="middle" fill="#7dcfff" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="22" font-weight="700">${rank}</text>
+            </svg>`;
+
+            const totals = {};
+            for (const repo of ownRepos) {
+              const { data: langs } = await github.rest.repos.listLanguages({
+                owner,
+                repo: repo.name
+              });
+              for (const [lang, bytes] of Object.entries(langs)) {
+                totals[lang] = (totals[lang] || 0) + bytes;
+              }
+            }
+
+            const topLangs = Object.entries(totals)
+              .sort((a, b) => b[1] - a[1])
+              .slice(0, 6);
+
+            const totalBytes = topLangs.reduce((acc, [, b]) => acc + b, 0) || 1;
+
+            const palette = {
+              HTML: '#e34c26',
+              CSS: '#563d7c',
+              JavaScript: '#f1e05a',
+              TypeScript: '#3178c6',
+              Java: '#f89820',
+              Python: '#3572A5',
+              C: '#8a8d93',
+              Go: '#00ADD8',
+              Dart: '#00B4AB'
+            };
+
+            const barWidth = 370;
+            let barOffset = 0;
+            const segments = topLangs.map(([lang, bytes], idx) => {
+              const w = (bytes / totalBytes) * barWidth;
+              const color = palette[lang] || ['#7aa2f7', '#bb9af7', '#9ece6a', '#e0af68', '#f7768e', '#7dcfff'][idx % 6];
+              const rect = `<rect x="${barOffset.toFixed(2)}" y="0" width="${w.toFixed(2)}" height="8" fill="${color}" />`;
+              barOffset += w;
+              return rect;
+            }).join('\n    ');
+
+            const legend = topLangs.map(([lang, bytes], idx) => {
+              const pct = ((bytes / totalBytes) * 100).toFixed(2);
+              const color = palette[lang] || ['#7aa2f7', '#bb9af7', '#9ece6a', '#e0af68', '#f7768e', '#7dcfff'][idx % 6];
+              const col = idx % 2 === 0 ? 20 : 215;
+              const row = 92 + Math.floor(idx / 2) * 26;
+              return `
+                <circle cx="${col + 5}" cy="${row - 4}" r="4.5" fill="${color}" />
+                <text x="${col + 17}" y="${row}" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12.5">
+                  ${lang} <tspan fill="#9aa5ce">${pct}%</tspan>
+                </text>`;
+            }).join('');
+
+            const langsSvg = `<svg width="410" height="195" viewBox="0 0 410 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0.5" y="0.5" width="409" height="194" rx="8" fill="#1a1b26" stroke="#292e42"/>
+              <text x="20" y="32" fill="#7aa2f7" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="16" font-weight="600">
+                Tecnologias
+              </text>
+              <g transform="translate(20, 52)">
+                <clipPath id="lang-bar-clip">
+                  <rect x="0" y="0" width="${barWidth}" height="8" rx="4"/>
+                </clipPath>
+                <g clip-path="url(#lang-bar-clip)">
+                  ${segments}
+                </g>
+              </g>
+              ${legend}
+            </svg>`;
+
+            fs.mkdirSync('assets', { recursive: true });
+            fs.writeFileSync('assets/stats.svg', statsSvg);
+            fs.writeFileSync('assets/top-langs.svg', langsSvg);
+
+      - name: Commit and push SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/stats.svg assets/top-langs.svg
+          git diff --staged --quiet || git commit -m "chore: update github stats and top languages svgs"
+          git push
