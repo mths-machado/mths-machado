@@ -8,37 +8,37 @@
       <rect x="0" y="0" width="370" height="8" rx="4"/>
     </clipPath>
     <g clip-path="url(#lang-bar-clip)">
-      <rect x="0.00" y="0" width="156.33" height="8" fill="#f89820" />
-    <rect x="156.33" y="0" width="80.72" height="8" fill="#00B4AB" />
-    <rect x="237.04" y="0" width="56.81" height="8" fill="#f34b7d" />
-    <rect x="293.85" y="0" width="55.52" height="8" fill="#da3434" />
-    <rect x="349.37" y="0" width="12.67" height="8" fill="#563d7c" />
-    <rect x="362.04" y="0" width="7.96" height="8" fill="#e34c26" />
+      <rect x="0.00" y="0" width="128.81" height="8" fill="#f89820" />
+    <rect x="128.81" y="0" width="108.86" height="8" fill="#00B4AB" />
+    <rect x="237.66" y="0" width="60.38" height="8" fill="#da3434" />
+    <rect x="298.05" y="0" width="54.95" height="8" fill="#f34b7d" />
+    <rect x="353.00" y="0" width="10.44" height="8" fill="#563d7c" />
+    <rect x="363.44" y="0" width="6.56" height="8" fill="#e34c26" />
     </g>
   </g>
   
     <circle cx="25" cy="88" r="4.5" fill="#f89820" />
     <text x="37" y="92" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12.5">
-      Java <tspan fill="#9aa5ce">42.25%</tspan>
+      Java <tspan fill="#9aa5ce">34.81%</tspan>
     </text>
     <circle cx="220" cy="88" r="4.5" fill="#00B4AB" />
     <text x="232" y="92" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12.5">
-      Dart <tspan fill="#9aa5ce">21.82%</tspan>
+      Dart <tspan fill="#9aa5ce">29.42%</tspan>
     </text>
-    <circle cx="25" cy="114" r="4.5" fill="#f34b7d" />
+    <circle cx="25" cy="114" r="4.5" fill="#da3434" />
     <text x="37" y="118" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12.5">
-      C++ <tspan fill="#9aa5ce">15.35%</tspan>
+      CMake <tspan fill="#9aa5ce">16.32%</tspan>
     </text>
-    <circle cx="220" cy="114" r="4.5" fill="#da3434" />
+    <circle cx="220" cy="114" r="4.5" fill="#f34b7d" />
     <text x="232" y="118" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12.5">
-      CMake <tspan fill="#9aa5ce">15.00%</tspan>
+      C++ <tspan fill="#9aa5ce">14.85%</tspan>
     </text>
     <circle cx="25" cy="140" r="4.5" fill="#563d7c" />
     <text x="37" y="144" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12.5">
-      CSS <tspan fill="#9aa5ce">3.42%</tspan>
+      CSS <tspan fill="#9aa5ce">2.82%</tspan>
     </text>
     <circle cx="220" cy="140" r="4.5" fill="#e34c26" />
     <text x="232" y="144" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="12.5">
-      HTML <tspan fill="#9aa5ce">2.15%</tspan>
+      HTML <tspan fill="#9aa5ce">1.77%</tspan>
     </text>
 </svg>

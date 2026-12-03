@@ -7,7 +7,7 @@
   <text x="235" y="64" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="600">0</text>
 
   <text x="20" y="90" fill="#bb9af7" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13">↻ Total de Commits:</text>
-  <text x="235" y="90" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="600">56</text>
+  <text x="235" y="90" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="600">64</text>
 
   <text x="20" y="116" fill="#bb9af7" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13">⑂ Total de PRs:</text>
   <text x="235" y="116" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="600">1</text>
@@ -16,7 +16,7 @@
   <text x="235" y="142" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="600">0</text>
 
   <text x="20" y="168" fill="#bb9af7" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13">▣ Repositórios públicos:</text>
-  <text x="235" y="168" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="600">8</text>
+  <text x="235" y="168" fill="#c0caf5" font-family="Segoe UI, Ubuntu, Sans-Serif" font-size="13" font-weight="600">9</text>
 
   <circle cx="355" cy="112" r="36" stroke="#292e42" stroke-width="6" fill="none"/>
   <circle cx="355" cy="112" r="36" stroke="#7aa2f7" stroke-width="6" stroke-dasharray="140 227" stroke-linecap="round" transform="rotate(-90 355 112)" fill="none"/>
